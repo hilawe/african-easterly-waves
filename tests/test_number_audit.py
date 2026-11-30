@@ -89,3 +89,11 @@ def test_bare_replicate_counts_are_not_allowlisted():
     assert lint_untagged("across 1,000 draws.")
     # the hyphenated adjectival form stays allowed
     assert not lint_untagged("a 20,000-replicate bootstrap")
+
+
+def test_a_doi_is_an_identifier_and_needs_no_tag():
+    """The digits of a DOI name a record. They are not a reported number."""
+    assert lint_untagged("deposited in a public archive (Zenodo, doi 10.5281/zenodo.24690785).") == []
+    assert lint_untagged("see https://doi.org/10.5281/zenodo.24690594 for the tables") == []
+    # a number beside a DOI is still a number
+    assert [h[1] for h in lint_untagged("doi 10.5281/zenodo.24690785 holds 107 files")] == ["107"]

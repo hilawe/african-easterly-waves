@@ -92,6 +92,7 @@ def audit(text, canonical):
 # design constants defined in the methods, coordinates, and citation years
 ALLOW_RES = [re.compile(p) for p in (
     r"\b(19|20)\d{2}\b",                                  # years, citation years
+    r"\b10\.\d{4,9}/[^\s<>\"]+",                          # a DOI: its digits name a record, not a reported number
     r"\bFig(?:ure)?s?\.?\s*S?\d+[a-c]?\b",                # figure references
     r"\bsections?\s*\d[a-z]?(?:\s*(?:and|to|,)\s*\d[a-z]?)?\b",  # section references
     r"\bTables?\s*S?\d+\b",
