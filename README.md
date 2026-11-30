@@ -46,8 +46,8 @@ paper on the thermodynamic contrasts between convectively active and quiet waves
 drawn from them. Run it with `--no-promote`, since the last step copies the figures into the
 manuscript, which is not part of this repository. The derived tables of that paper and
 this code as archived for it are two Zenodo records, with DOI 10.5281/zenodo.24690594 for the
-tables and DOI 10.5281/zenodo.24690785 for the code. Each DOI resolves once its record is
-published.
+tables and DOI 10.5281/zenodo.24690785 for the code. The code record holds this repository as it stood
+at commit 5687860.
 
 ![The two-layer thermodynamic signature of MCS detection activity](docs/schematic.png)
 
