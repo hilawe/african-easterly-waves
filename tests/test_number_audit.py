@@ -97,3 +97,12 @@ def test_a_doi_is_an_identifier_and_needs_no_tag():
     assert lint_untagged("see https://doi.org/10.5281/zenodo.24690594 for the tables") == []
     # a number beside a DOI is still a number
     assert [h[1] for h in lint_untagged("doi 10.5281/zenodo.24690785 holds 107 files")] == ["107"]
+
+
+def test_a_citation_year_with_a_letter_needs_no_tag():
+    """Two works of one author in one year are cited as 2026a and 2026b. The year is a citation, not a number."""
+    assert lint_untagged("deposited in a public archive (Semunegus 2026a, doi 10.5281/zenodo.24690785).") == []
+    assert lint_untagged("- Semunegus, H., 2026b: Derived per-trough tables. Zenodo.") == []
+    # a number beside such a citation is still a number, and other letters after four digits are not waved through
+    assert [h[1] for h in lint_untagged("Semunegus 2026a lists 107 files")] == ["107"]
+    assert lint_untagged("a sample of 2026x")
